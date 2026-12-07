@@ -1,0 +1,2 @@
+agent,seed,steps,widths,lr,capacity,best_val,selected,first475,mean,sd,success,loss,last20,stored
+A,7,30000,256-128-64,0.001,10000,155.6,2000,,170.16666666666666,41.328830399882136,0.0,0.9969200045172181,87.3,10000
