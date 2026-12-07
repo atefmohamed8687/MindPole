@@ -5,11 +5,11 @@ import copy
 import numpy as np
 import torch
 import pandas as pd
-from task01_environment import make_env
-from task02_dqn import DQN, update, load
-from task03_memory import ReplayBuffer
-from task04_curiosity import Curiosity
-from task05_cognition import analyze_attention, estimate_uncertainty
+from task01_environment.environment import make_env
+from task02_dqn.dqn import DQN, update, load
+from task03_memory.memory import ReplayBuffer
+from task04_curiosity.curiosity import Curiosity
+from task05_cognition.cognition import analyze_attention, estimate_uncertainty
 
 AGENTS = dict(A="Baseline", B="Curious", C="Prioritized", D="MindPole")
 SEEDS = (7, 23, 41)

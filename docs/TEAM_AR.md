@@ -1,6 +1,19 @@
 # دليل الفريق | MindPole
 
-كل عضو يختار رقم مهمته من جدول [المشروع](README.md). الفروع الثمانية بتبدأ بنفس النسخة الكاملة علشان كل واحد يقدر يشغّل المشروع وهو بيعدّل الجزء بتاعه. اسم الفرع لتنظيم الشغل، ومش بيحصر الصلاحيات في شخص واحد.
+كل عضو يختار رقم مهمته من جدول [المشروع](../README.md). الفروع الثمانية بتبدأ بنفس النسخة الكاملة علشان كل واحد يقدر يشغّل المشروع وهو بيعدّل الجزء بتاعه. اسم الفرع لتنظيم الشغل، ومش بيحصر الصلاحيات في شخص واحد.
+
+## اختار فولدر مهمتك
+
+- [task01_environment](../task01_environment/)
+- [task02_dqn](../task02_dqn/)
+- [task03_memory](../task03_memory/)
+- [task04_curiosity](../task04_curiosity/)
+- [task05_cognition](../task05_cognition/)
+- [task06_training](../task06_training/)
+- [task07_dashboard](../task07_dashboard/)
+- [task08_integration](../task08_integration/)
+
+التقرير ودفتر التجارب في نفس فولدر الدليل. النتائج والنماذج في [فولدر النتائج](../results/). شغّل الأوامر من المجلد الرئيسي للمشروع.
 
 ## قبل ما توصلك دعوة
 
@@ -27,7 +40,7 @@ git merge origin/main
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-git add task03_memory.py
+git add task03_memory/memory.py
 git commit -m "Improve replay sampling checks"
 git push -u origin task/03-memory
 ```

@@ -6,9 +6,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import simpleSplit
-from task01_environment import random_baseline
-from task02_dqn import load
-from task07_dashboard import AGENTS, SEEDS, COLORS, policy, ROOT
+from task01_environment.environment import random_baseline
+from task02_dqn.dqn import load
+from task07_dashboard.dashboard import AGENTS, SEEDS, COLORS, policy, ROOT
 import torch
 
 
@@ -102,7 +102,7 @@ def figures():
 
 def report():
     main, sweep, scores = figures()
-    c = canvas.Canvas("MindPole_Report.pdf", pagesize=(595, 842))
+    c = canvas.Canvas("docs/MindPole_Report.pdf", pagesize=(595, 842))
     c.setTitle("MindPole | Computational Cognitive Science")
 
     def text(x, y, s, size=11, bold=False, color="#172F49"):

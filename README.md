@@ -4,7 +4,20 @@
 
 Do curiosity and selective memory help a neural agent learn balance? We trained four controllers on Gymnasium CartPole-v1 and evaluated each on the same held-out resets. The repository includes the trained models, raw experiment logs and a Streamlit lab.
 
-[دليل الفريق بالعربي](TEAM_AR.md) · [Report](MindPole_Report.pdf) · [Executed notebook](MindPole.ipynb) · [Watch the demo](results/demo.mp4) · [Results](results/ablation.csv)
+[دليل الفريق بالعربي](docs/TEAM_AR.md) · [Report](docs/MindPole_Report.pdf) · [Executed notebook](docs/MindPole.ipynb) · [Watch the demo](results/demo.mp4) · [Results](results/ablation.csv)
+
+## Eight workstreams
+
+| Member | Branch | Entry point | Owns |
+|---|---|---|---|
+| 01 | task/01-environment | [Environment](task01_environment/) | Resets, actions, random control, rendering |
+| 02 | task/02-dqn | [DQN](task02_dqn/) | Network, action selection, Bellman update, load |
+| 03 | task/03-memory | [Memory](task03_memory/) | Circular replay, priorities, weights |
+| 04 | task/04-curiosity | [Curiosity](task04_curiosity/) | Dynamics prediction, error, bonus |
+| 05 | task/05-cognition | [Cognition](task05_cognition/) | Gradient sensitivities and uncertainty |
+| 06 | task/06-training | [Training](task06_training/) | Target sync, splits, four agents, experiments |
+| 07 | task/07-dashboard | [Dashboard](task07_dashboard/) | Simulation, viewers and interactive runs |
+| 08 | task/08-integration | [Integration](task08_integration/) | Integration, notebook, report and demo |
 
 ![Each dot shows one training seed](results/comparison.png)
 
@@ -26,7 +39,7 @@ git clone https://github.com/atefmohamed8687/MindPole.git
 cd MindPole
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run task07_dashboard.py
+.\.venv\Scripts\python.exe -m streamlit run task07_dashboard/dashboard.py
 ```
 
 On macOS or Linux, clone and enter the same directory, then run
@@ -35,23 +48,10 @@ On macOS or Linux, clone and enter the same directory, then run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m streamlit run task07_dashboard.py
+python -m streamlit run task07_dashboard/dashboard.py
 ```
 
 Open the local URL shown in the terminal. Choose D and seed 23, press Start, then Pause to inspect close decisions. Reset and select A for the same starting state. In Experiments, compare the full sample. In Train & evaluate, short trials demonstrate the pipeline and do not replace the published weights. An internet connection is needed to install packages. No API key or cloud account is needed to run.
-
-## Eight workstreams
-
-| Member | Branch | Entry point | Owns |
-|---|---|---|---|
-| 01 | task/01-environment | [Environment](task01_environment.py) | Resets, actions, random control, rendering |
-| 02 | task/02-dqn | [DQN](task02_dqn.py) | Network, action selection, Bellman update, load |
-| 03 | task/03-memory | [Memory](task03_memory.py) | Circular replay, priorities, weights |
-| 04 | task/04-curiosity | [Curiosity](task04_curiosity.py) | Dynamics prediction, error, bonus |
-| 05 | task/05-cognition | [Cognition](task05_cognition.py) | Gradient sensitivities and uncertainty |
-| 06 | task/06-training | [Training](task06_training.py) | Target sync, splits, four agents, experiments |
-| 07 | task/07-dashboard | [Dashboard](task07_dashboard.py) | Simulation, viewers and interactive runs |
-| 08 | task/08-integration | [Analysis](task08_analysis.py) · [Video](task08_demo.py) · [Tests](test_mindpole.py) | Integration, notebook, report and demo |
 
 ## Reproduce and check
 
@@ -59,17 +59,17 @@ Run from this directory in the environment above. Windows users can substitute .
 
 ```bash
 python -m pytest -q
-python task06_training.py --workers 2 --folder runs
+python -m task06_training.training --workers 2 --folder runs
 ```
 
 The second command trains 20 models from scratch in a separate ignored directory. Use one worker on low-memory machines. To rebuild the published results in a fresh checkout, use --folder results instead, then run the following commands. These overwrite generated outputs, so keep experimental changes on a branch.
 
 ```bash
-python task08_analysis.py
-python task08_demo.py
+python -m task08_integration.analysis
+python -m task08_integration.demo
 ```
 
-Video generation additionally needs FFmpeg with libx264 and the DejaVu Sans font. Viewing the included MP4 does not. Open MindPole.ipynb in VS Code or Jupyter, select the same environment, and run all cells. For a local notebook server install jupyterlab separately.
+Video generation additionally needs FFmpeg with libx264 and the DejaVu Sans font. Viewing the included MP4 does not. Open docs/MindPole.ipynb in VS Code or Jupyter, select the same environment, and run all cells. For a local notebook server install jupyterlab separately.
 
 Reference run used Python 3.12, CPU PyTorch 2.15.0, Gymnasium 1.4.0, NumPy 2.3.5, pandas 2.2.3 and Streamlit 1.68.0. Different numerical libraries can diverge during training.
 

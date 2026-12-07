@@ -2,8 +2,8 @@
 
 import subprocess
 from PIL import Image, ImageDraw, ImageFont
-from task01_environment import make_env
-from task02_dqn import load
+from task01_environment.environment import make_env
+from task02_dqn.dqn import load
 from pathlib import Path
 import torch
 

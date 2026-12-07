@@ -1,12 +1,13 @@
+from pathlib import Path
 import numpy as np
 import torch
 import pytest
-from task01_environment import make_env
-from task02_dqn import DQN, bellman, load
-from task03_memory import ReplayBuffer
-from task04_curiosity import Curiosity
-from task05_cognition import analyze_attention, estimate_uncertainty
-from task06_training import train, evaluate_agent
+from task01_environment.environment import make_env
+from task02_dqn.dqn import DQN, bellman, load
+from task03_memory.memory import ReplayBuffer
+from task04_curiosity.curiosity import Curiosity
+from task05_cognition.cognition import analyze_attention, estimate_uncertainty
+from task06_training.training import train, evaluate_agent
 
 
 def test_env():
@@ -67,7 +68,10 @@ def test_pipeline(tmp_path, agent):
 def test_dashboard():
     from streamlit.testing.v1 import AppTest
 
-    app = AppTest.from_file("task07_dashboard.py", default_timeout=30).run()
+    app = AppTest.from_file(
+        str(Path(__file__).resolve().parents[1] / "task07_dashboard/dashboard.py"),
+        default_timeout=30,
+    ).run()
     assert not app.exception
     app.button[2].click().run()
     assert app.session_state["count"] == 1

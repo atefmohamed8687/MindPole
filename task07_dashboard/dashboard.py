@@ -1,4 +1,4 @@
-"""Run with python -m streamlit run task07_dashboard.py."""
+"""Run with python -m streamlit run task07_dashboard/dashboard.py."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,12 +8,12 @@ import torch
 import streamlit as st
 from matplotlib import pyplot as plt
 from matplotlib.colors import ListedColormap
-from task01_environment import FEATURES, make_env
-from task02_dqn import load
-from task05_cognition import analyze_attention, estimate_uncertainty
-from task06_training import train, evaluate_agent, AGENTS, SEEDS
+from task01_environment.environment import FEATURES, make_env
+from task02_dqn.dqn import load
+from task05_cognition.cognition import analyze_attention, estimate_uncertainty
+from task06_training.training import train, evaluate_agent, AGENTS, SEEDS
 
-ROOT = Path(__file__).resolve().parent / "results"
+ROOT = Path(__file__).resolve().parents[1] / "results"
 COLORS = ["#2766BD", "#E07837", "#8259B8", "#008875"]
 
 
