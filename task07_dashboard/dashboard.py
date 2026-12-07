@@ -1,5 +1,6 @@
 """Run with python -m streamlit run task07_dashboard/dashboard.py."""
 
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
@@ -8,6 +9,9 @@ import torch
 import streamlit as st
 from matplotlib import pyplot as plt
 from matplotlib.colors import ListedColormap
+# Allow Streamlit Cloud to import sibling task packages from the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from task01_environment.environment import FEATURES, make_env
 from task02_dqn.dqn import load
 from task05_cognition.cognition import analyze_attention, estimate_uncertainty
